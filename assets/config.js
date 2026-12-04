@@ -1,5 +1,5 @@
 /* Ayna Diş Kliniği — site ayarları.
-   Klinik adı, iletişim, hekimler, tedaviler ve "Sorununu bul" soruları buradan değişir.
+   Klinik adı, iletişim, hekimler, tedaviler ve "Sorunumu bul" soruları buradan değişir.
    googleClientId doldurulursa "Google ile devam et" gerçek Google hesabıyla çalışır. */
 window.CLINIC = {
   key: 'ayna-dis',
