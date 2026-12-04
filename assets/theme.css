@@ -1,0 +1,129 @@
+/* Ayna Diş Kliniği — tema: porselen beyazı yüzeyler, röntgen filmi, tek mavi vurgu */
+:root {
+  --bg: #f6f7f8; --card: #ffffff; --raised: #eef0f2; --hover: #f8f9fa; --side-bg: #f1f3f5;
+  --header-bg: rgba(246, 247, 248, .88);
+  --line: rgba(17, 22, 28, .08); --line-2: rgba(17, 22, 28, .13); --line-3: rgba(17, 22, 28, .24);
+  --text: #12161b; --text-2: #4a525c; --text-3: #6b7380;
+  --accent: #2457c5; --accent-hover: #1e4bab; --accent-ink: #1d4aa8; --accent-soft: rgba(36, 87, 197, .08); --on-accent: #fff;
+  --xr-accent: #93b4ff; --accent-tip: #93b4ff;
+  --pos: #16a34a; --pos-ink: #15803d; --pos-soft: rgba(22, 163, 74, .1);
+  --neg: #dc2626; --neg-ink: #b42318; --neg-soft: rgba(220, 38, 38, .08);
+  --warn-ink: #9a5b06; --warn-soft: rgba(217, 140, 10, .12);
+  --chart-2: #a3abb5;
+  --toast-bg: #161a1f; --toast-fg: #eef1f4; --toast-ic: #93b4ff;
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --r-ctl: 8px; --r-card: 14px; --r-panel: 16px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------------- Ana sayfa ---------------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 64px; align-items: center; min-height: calc(100vh - 64px - 112px); padding: 48px 0 40px; }
+.hero h1 { font-size: 56px; line-height: 1.04; letter-spacing: -.03em; font-weight: 500; max-width: 12ch; }
+.hero-sub { margin-top: 20px; font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 34rem; }
+.hero-cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.hero-live { display: flex; align-items: center; gap: 10px; margin-top: 32px; font-size: 14px; color: var(--text-2); }
+.hero-live b { font-family: var(--mono); font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+.dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 0 3px var(--pos-soft); }
+
+/* Ürün önizlemesi: hasta paneli kartı */
+.pv { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 24px 48px -16px rgba(16, 24, 40, .14); overflow: hidden; }
+.pv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.pv-top b { font-weight: 500; }
+.pv-film { padding: 12px 12px 0; }
+.pv-film .xr { border-radius: 10px; }
+.pv-film-m { display: flex; justify-content: space-between; padding: 10px 6px 12px; font-size: 12px; color: var(--text-3); }
+.pv-rows { border-top: 1px solid var(--line); }
+.pv-row { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.pv-row:last-child { border-bottom: 0; }
+.pv-row .sub { display: block; font-size: 12px; color: var(--text-3); }
+
+/* Hızlı randevu şeridi */
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; padding: 20px; margin-bottom: 8px; }
+.quick .btn { height: 40px; }
+
+/* Bölümler */
+.sect { padding-top: 112px; }
+.sect-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+.sect-h h2 { font-size: 36px; line-height: 1.15; letter-spacing: -.02em; font-weight: 500; max-width: 18ch; }
+.sect-h p { color: var(--text-2); max-width: 32rem; margin-top: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); font-size: 13px; color: var(--text-2); cursor: pointer; transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease); }
+.chip:hover { color: var(--text); background: var(--raised); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.tx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tx { display: flex; flex-direction: column; gap: 8px; padding: 20px; text-align: left; cursor: pointer; transition: border-color .15s var(--ease), box-shadow .2s var(--ease); }
+.tx:hover { border-color: var(--line-3); box-shadow: 0 8px 24px rgba(16, 24, 40, .06); }
+.tx-m { display: flex; gap: 12px; font: 400 12px/16px var(--mono); color: var(--text-3); }
+.tx h3 { font-size: 17px; font-weight: 500; margin-top: 4px; }
+.tx p { font-size: 14px; line-height: 21px; color: var(--text-2); flex: 1; }
+.tx .link-acc { font-size: 13px; margin-top: 8px; }
+
+.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 48px; }
+.band h2 { font-size: 32px; line-height: 1.15; letter-spacing: -.02em; font-weight: 500; }
+.band p { color: var(--text-2); margin-top: 12px; max-width: 30rem; }
+.band .hero-cta { margin-top: 24px; }
+.mini-q { padding: 20px; background: var(--bg); border-radius: 14px; border: 1px solid var(--line); }
+.mini-q .lbl { display: block; margin-bottom: 12px; }
+.mini-q .wiz-opt { min-height: 44px; font-size: 14px; pointer-events: none; }
+.mini-q .wiz-opt + .wiz-opt { margin-top: 6px; }
+
+.docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.doc { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.doc-top { display: flex; align-items: center; gap: 14px; }
+.doc h3 { font-size: 17px; font-weight: 500; }
+.doc .sub { font-size: 13px; color: var(--text-3); }
+.doc p { font-size: 14px; color: var(--text-2); flex: 1; }
+.doc-f { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
+.doc-f b { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
+
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.flow-i { padding: 24px; border-top: 1px solid var(--line-3); }
+.flow-i .mono { font-size: 12px; color: var(--text-3); }
+.flow-i h3 { font-size: 17px; font-weight: 500; margin: 12px 0 8px; }
+.flow-i p { font-size: 14px; color: var(--text-2); }
+
+.info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.hours { width: 100%; border-collapse: collapse; font-size: 15px; }
+.hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.hours tr:last-child td { border-bottom: 0; }
+.hours tr.today td { font-weight: 500; }
+.contact-l { display: grid; gap: 16px; }
+.contact-l div { display: flex; gap: 12px; align-items: flex-start; }
+.contact-l .i { color: var(--text-3); margin-top: 3px; }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .i { color: var(--text-3); transition: transform .2s var(--ease); }
+.faq details[open] summary .i { transform: rotate(180deg); }
+.faq details p { padding: 0 0 20px; color: var(--text-2); max-width: 46rem; }
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+
+.tx-modal ol, .tx-modal ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--text-2); font-size: 14px; }
+.tx-modal h3 { font-size: 13px; font-weight: 500; color: var(--text-3); margin: 20px 0 8px; }
+
+.enter { animation: rise .5s var(--ease) both; }
+.enter-2 { animation: rise .5s var(--ease) .06s both; }
+
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-top: 48px; }
+  .hero h1 { font-size: 44px; max-width: 16ch; }
+  .tx-grid, .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .band { grid-template-columns: 1fr; padding: 32px; }
+  .quick { grid-template-columns: 1fr 1fr; }
+  .faq-wrap { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: 36px; }
+  .hero-sub { font-size: 16px; line-height: 26px; }
+  .tx-grid, .docs, .flow, .info { grid-template-columns: 1fr; }
+  .quick { grid-template-columns: 1fr; }
+  .sect { padding-top: 80px; }
+  .sect-h h2 { font-size: 28px; }
+  .band { padding: 24px; }
+  .band h2 { font-size: 26px; }
+  .pv-row { grid-template-columns: 36px 1fr; }
+  .pv-row > :last-child { grid-column: 2; }
+}

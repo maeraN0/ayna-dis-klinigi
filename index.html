@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayna Diş Kliniği · Kadıköy Caddebostan</title>
+<meta name="description" content="Kadıköy Caddebostan'da diş kliniği. Muayeneden sonra röntgeniniz, tedavi planınız ve randevularınız hasta panelinizde. Online randevu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="icon" href="assets/icon.svg">
+</head>
+<body data-page="landing">
+<div id="site-header"></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="enter">
+      <h1>Tedavinizin her adımını önceden görün</h1>
+      <p class="hero-sub">Muayeneden sonra röntgeniniz, diş diş tedavi planınız ve ödemeleriniz hasta panelinize düşer. Kadıköy Caddebostan’da, haftanın altı günü.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="randevu.html">Randevu al</a>
+        <a class="btn btn-quiet btn-lg" href="sorun-bul.html">Sorunumu bul</a>
+      </div>
+      <div class="hero-live" id="live-slot"></div>
+    </div>
+    <div class="pv enter-2" aria-label="Hasta paneli önizlemesi">
+      <div class="pv-top"><b>Hasta paneli · Röntgen ve plan</b><span class="muted mono">#1000</span></div>
+      <div class="pv-film"><div class="xr" id="pv-film"></div><div class="pv-film-m"><span>Panoramik röntgen</span><span class="mono">36 ve 25 işaretli</span></div></div>
+      <div class="pv-rows">
+        <div class="pv-row"><span class="fdi">36</span><span>Kanal tedavisi<span class="sub">Dt. Emre Korkmaz · 2/2 seans</span></span><span class="tag tag-ok">Tamamlandı</span></div>
+        <div class="pv-row"><span class="fdi">36</span><span>Zirkonyum kron<span class="sub">Dr. Dt. Selin Aydın · 1/3 seans</span></span><span class="tag tag-plan">Devam ediyor</span></div>
+        <div class="pv-row"><span class="fdi">25</span><span>Kompozit dolgu<span class="sub">Dt. Emre Korkmaz · 1 seans</span></span><span class="tag tag-plan">Planlandı</span></div>
+      </div>
+    </div>
+  </section>
+
+  <form class="card quick" id="quick" aria-label="Hızlı randevu">
+    <label class="field"><span>Tedavi</span><select class="select input" name="t"></select></label>
+    <label class="field"><span>Hekim</span><select class="select input" name="p"></select></label>
+    <label class="field"><span>Tarih</span><input class="input" type="date" name="d"></label>
+    <button class="btn btn-primary">Boş saatleri göster</button>
+  </form>
+
+  <section class="sect" id="tedaviler">
+    <div class="sect-h">
+      <div><h2>Klinikte yapılan tüm tedaviler</h2><p>Her tedavinin ne zaman gerektiğini, kaç seans sürdüğünü ve sonrasında nelere dikkat edeceğinizi okuyun.</p></div>
+      <div class="chips" id="tx-chips"></div>
+    </div>
+    <div class="tx-grid" id="tx-grid"></div>
+  </section>
+
+  <section class="sect">
+    <div class="card band">
+      <div>
+        <h2>Nereniz ağrıyor, nasıl ağrıyor?</h2>
+        <p>Birkaç kısa soruda şikâyetinizi anlatın. Olası nedeni, size uygun tedaviyi ve ne kadar beklenebileceğini gösterelim. Yanıtlarınız randevu notunuza eklenir.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="sorun-bul.html">Sorunumu bul</a></div>
+      </div>
+      <div class="mini-q" aria-hidden="true">
+        <span class="lbl mono muted">Soru 2</span>
+        <div class="wiz-q" style="font-size:19px;margin-bottom:16px">Ağrı ne zaman başlıyor?</div>
+        <div class="wiz-opt"><span class="k">1</span>Soğuk, sıcak ya da tatlıyla, birkaç saniye sürüyor</div>
+        <div class="wiz-opt" aria-pressed="true"><span class="k">2</span>Kendiliğinden zonkluyor, geceleri uyandırıyor</div>
+        <div class="wiz-opt"><span class="k">3</span>Çiğnerken ya da dişe bastırınca</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="hekimler">
+    <div class="sect-h"><div><h2>Hekimlerimiz</h2><p>Protez, kanal tedavisi ve ortodonti aynı çatı altında. Her hekimin en yakın boş saati aşağıda.</p></div></div>
+    <div class="docs" id="docs"></div>
+  </section>
+
+  <section class="sect" id="surec">
+    <div class="sect-h"><div><h2>İlk geldiğinizde</h2></div></div>
+    <div class="flow">
+      <div class="flow-i"><span class="mono">01</span><h3>Randevu alın</h3><p>Online ya da telefonla. Hesap açmanız gerekmez, telefon numaranız yeterli.</p></div>
+      <div class="flow-i"><span class="mono">02</span><h3>Muayene ve röntgen</h3><p>Panoramik röntgen çekilir, hekim dişlerinizi tek tek inceler. Yaklaşık 30 dakika.</p></div>
+      <div class="flow-i"><span class="mono">03</span><h3>Plan panelinizde</h3><p>Hangi dişe ne yapılacağı, seans sayısı ve ücret aynı gün panelinize yazılır. Kararı evde verirsiniz.</p></div>
+    </div>
+  </section>
+
+  <section class="sect" id="iletisim">
+    <div class="sect-h"><div><h2>Çalışma saatleri ve adres</h2></div></div>
+    <div class="info">
+      <div class="card card-p"><table class="hours"><tbody id="hours"></tbody></table></div>
+      <div class="card card-p contact-l">
+        <div><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span><span data-fill="address"></span><br><span class="sec" data-fill="district"></span></span></div>
+        <div><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.910a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a class="mono" data-tel data-fill="phone"></a></div>
+        <div><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-fill="email"></span></div>
+        <div><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/></svg><span class="sec" data-fill="transit"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect faq-wrap">
+    <div><h2 style="font-size:36px;letter-spacing:-.02em;font-weight:500">Sık sorulanlar</h2></div>
+    <div class="faq" id="faq"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/config.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/public.js"></script>
+<script src="assets/panel.js"></script>
+</body>
+</html>
