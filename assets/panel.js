@@ -548,7 +548,7 @@
     }
     if (tab === 'odeme') {
       const pays = Q.paysOf(pid);
-      box.innerHTML = `<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="card stat"><div class="stat-l">Plan toplamı</div><div class="stat-v">${money(b.total)}</div></div><div class="card stat"><div class="stat-l">Ödenen</div><div class="stat-v">${money(b.paid)}</div></div><div class="card stat"><div class="stat-l">Kalan</div><div class="stat-v">${money(b.due)}</div><div class="stat-d">yapılan işlemlere göre</div></div></div>
+      box.innerHTML = `<div class="stats stats-3"><div class="card stat"><div class="stat-l">Plan toplamı</div><div class="stat-v">${money(b.total)}</div></div><div class="card stat"><div class="stat-l">Ödenen</div><div class="stat-v">${money(b.paid)}</div></div><div class="card stat"><div class="stat-l">Kalan</div><div class="stat-v">${money(b.due)}</div><div class="stat-d">yapılan işlemlere göre</div></div></div>
         <div class="card section"><div class="card-h"><h3>Ödemeler</h3><button class="btn btn-quiet btn-sm" id="npay">${icon('plus')}Ödeme al</button></div>${pays.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tarih</th><th>${esc(T.proc)}</th><th>Yöntem</th><th class="r">Tutar</th></tr></thead><tbody>${pays.map(x => { const pr = x.procId && DB.get('procs', x.procId); return `<tr><td>${A.fmtDate(x.date)}</td><td>${pr ? (pr.tooth ? toothTag(pr.tooth) + ' ' : '') + esc(tName(pr.t)) : '<span class="muted">Genel</span>'}</td><td class="sec">${esc(x.method)}</td><td class="r num strong">${money(x.amount)}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Ödeme yok</div>'}</div>`;
       $('#npay', box).addEventListener('click', () => payModal(pid, redraw));
     }
@@ -679,7 +679,7 @@
     $('#add-s').addEventListener('click', () => staffModal(null, rerender));
     const us = DB.all('users');
     const pay = us.filter(u => u.active !== false).reduce((s, u) => s + (u.salary || 0), 0);
-    el.innerHTML = `<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="card stat"><div class="stat-l">Çalışan</div><div class="stat-v">${us.filter(u => u.active !== false).length}</div><div class="stat-d">${us.filter(u => u.provider && u.active !== false).length} ${esc(T.providerL)}</div></div>
+    el.innerHTML = `<div class="stats stats-3"><div class="card stat"><div class="stat-l">Çalışan</div><div class="stat-v">${us.filter(u => u.active !== false).length}</div><div class="stat-d">${us.filter(u => u.provider && u.active !== false).length} ${esc(T.providerL)}</div></div>
       <div class="card stat"><div class="stat-l">Aylık maaş yükü</div><div class="stat-v">${money(pay)}</div><div class="stat-d">SGK ve vergi hariç</div></div>
       <div class="card stat"><div class="stat-l">Bu ay tamamlanan randevu</div><div class="stat-v">${DB.all('appts').filter(a => a.status === 'done' && a.date.startsWith(A.today().slice(0, 7))).length}</div><div class="stat-d">tüm ${esc(T.providers.toLocaleLowerCase('tr-TR'))}</div></div></div>
       <div class="card section"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ad soyad</th><th>Görev</th><th>E-posta</th><th>Telefon</th><th class="r hide-sm">Maaş</th><th class="hide-sm">Durum</th><th></th></tr></thead><tbody>
@@ -827,7 +827,7 @@
     };
     views.odemeler = el => {
       const b = Q.balance(pid), pays = Q.paysOf(pid);
-      el.innerHTML = title('Ödemeler') + `<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="card stat"><div class="stat-l">Plan toplamı</div><div class="stat-v">${money(b.total)}</div></div><div class="card stat"><div class="stat-l">Ödenen</div><div class="stat-v">${money(b.paid)}</div></div><div class="card stat"><div class="stat-l">Kalan</div><div class="stat-v">${money(b.due)}</div><div class="stat-d">yapılan işlemlere göre</div></div></div>
+      el.innerHTML = title('Ödemeler') + `<div class="stats stats-3"><div class="card stat"><div class="stat-l">Plan toplamı</div><div class="stat-v">${money(b.total)}</div></div><div class="card stat"><div class="stat-l">Ödenen</div><div class="stat-v">${money(b.paid)}</div></div><div class="card stat"><div class="stat-l">Kalan</div><div class="stat-v">${money(b.due)}</div><div class="stat-d">yapılan işlemlere göre</div></div></div>
         <div class="card section"><div class="card-h"><h2>Ödeme geçmişi</h2></div>${pays.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tarih</th><th>${esc(T.proc)}</th><th>Yöntem</th><th class="r">Tutar</th></tr></thead><tbody>${pays.map(x => { const pr = x.procId && DB.get('procs', x.procId); return `<tr><td>${A.fmtDate(x.date)}</td><td>${pr ? esc(tName(pr.t)) : 'Genel'}</td><td class="sec">${esc(x.method)}</td><td class="r num strong">${money(x.amount)}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">Ödeme kaydı yok</div>'}</div>
         <p class="muted small" style="margin-top:16px">Ödemeler klinikte nakit, kart ya da havaleyle alınır.</p>`;
     };
